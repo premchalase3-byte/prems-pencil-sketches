@@ -133,109 +133,113 @@ export default function GridCanvas() {
 
   return (
     <div className="space-y-4">
-      {/* Controls */}
-      <div className="flex flex-wrap items-center gap-3">
-        <input
-          ref={fileInputRef}
-          type="file"
-          accept="image/*"
-          onChange={handleImageUpload}
-          className="hidden"
-          id="grid-image-upload"
-        />
-        <button
-          type="button"
-          onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-2 rounded-lg border border-[#e7dfd4] bg-white px-4 py-2.5 text-sm font-medium text-[#514a42] transition hover:border-[#C8A165]"
-        >
-          <Upload className="h-4 w-4" />
-          Upload Image
-        </button>
-
-        <div className="flex items-center gap-1.5 rounded-lg border border-[#e7dfd4] bg-white px-2 py-1.5">
+      {/* Controls — responsive two-row layout on mobile */}
+      <div className="space-y-3 sm:space-y-0">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            onChange={handleImageUpload}
+            className="hidden"
+            id="grid-image-upload"
+          />
           <button
             type="button"
-            onClick={() => setGridSize(Math.max(2, gridSize - 1))}
-            className="rounded p-1 text-[#514a42] transition hover:bg-[#f1e8d9]"
-            aria-label="Decrease grid size"
+            onClick={() => fileInputRef.current?.click()}
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-white px-3 py-2 text-sm font-medium text-charcoal-soft transition hover:border-gold sm:px-4 sm:py-2.5"
           >
-            <Minus className="h-4 w-4" />
+            <Upload className="h-4 w-4" />
+            <span className="hidden xs:inline">Upload</span>
+            <span className="xs:hidden">Image</span>
           </button>
-          <span className="min-w-[3rem] text-center text-sm font-medium text-[#332c23]">
-            <Grid3X3 className="mr-1 inline h-4 w-4 text-[#b18a52]" />
-            {gridSize}×{gridSize}
-          </span>
+
+          <div className="flex items-center gap-1 rounded-lg border border-border bg-white px-1.5 py-1 sm:gap-1.5 sm:px-2 sm:py-1.5">
+            <button
+              type="button"
+              onClick={() => setGridSize(Math.max(2, gridSize - 1))}
+              className="rounded p-1 text-charcoal-soft transition hover:bg-gold-light"
+              aria-label="Decrease grid size"
+            >
+              <Minus className="h-4 w-4" />
+            </button>
+            <span className="min-w-[2.5rem] text-center text-sm font-medium text-charcoal-soft sm:min-w-[3rem]">
+              <Grid3X3 className="mr-0.5 inline h-3.5 w-3.5 text-gold-muted sm:mr-1 sm:h-4 sm:w-4" />
+              {gridSize}×{gridSize}
+            </span>
+            <button
+              type="button"
+              onClick={() => setGridSize(Math.min(20, gridSize + 1))}
+              className="rounded p-1 text-charcoal-soft transition hover:bg-gold-light"
+              aria-label="Increase grid size"
+            >
+              <Plus className="h-4 w-4" />
+            </button>
+          </div>
+
           <button
             type="button"
-            onClick={() => setGridSize(Math.min(20, gridSize + 1))}
-            className="rounded p-1 text-[#514a42] transition hover:bg-[#f1e8d9]"
-            aria-label="Increase grid size"
+            onClick={() => setShowGrid(!showGrid)}
+            className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm font-medium transition sm:gap-2 sm:px-4 sm:py-2.5 ${
+              showGrid
+                ? "border-gold bg-gold-light text-gold-text"
+                : "border-border bg-white text-charcoal-soft"
+            }`}
           >
-            <Plus className="h-4 w-4" />
+            {showGrid ? (
+              <Eye className="h-4 w-4" />
+            ) : (
+              <EyeOff className="h-4 w-4" />
+            )}
+            Grid
+          </button>
+
+          <button
+            type="button"
+            onClick={resetCanvas}
+            className="ml-auto rounded-lg border border-border bg-white p-2 text-charcoal-soft transition hover:border-gold sm:px-3 sm:py-2.5"
+            aria-label="Reset"
+          >
+            <RotateCcw className="h-4 w-4" />
           </button>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setShowGrid(!showGrid)}
-          className={`inline-flex items-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-medium transition ${
-            showGrid
-              ? "border-[#C8A165] bg-[#f1e8d9] text-[#98713d]"
-              : "border-[#e7dfd4] bg-white text-[#514a42]"
-          }`}
-        >
-          {showGrid ? (
-            <Eye className="h-4 w-4" />
-          ) : (
-            <EyeOff className="h-4 w-4" />
-          )}
-          Grid
-        </button>
+        <div className="flex items-center gap-4 sm:mt-0 sm:inline-flex">
+          <label className="flex items-center gap-2 text-sm text-muted">
+            Opacity
+            <input
+              type="range"
+              min="0.1"
+              max="1"
+              step="0.1"
+              value={gridOpacity}
+              onChange={(e) => setGridOpacity(Number(e.target.value))}
+              className="h-1.5 w-16 cursor-pointer accent-gold sm:w-20"
+            />
+          </label>
 
-        <label className="flex items-center gap-2 text-sm text-[#625b52]">
-          Opacity
-          <input
-            type="range"
-            min="0.1"
-            max="1"
-            step="0.1"
-            value={gridOpacity}
-            onChange={(e) => setGridOpacity(Number(e.target.value))}
-            className="h-1.5 w-20 cursor-pointer accent-[#C8A165]"
-          />
-        </label>
-
-        <label className="flex items-center gap-2 text-sm text-[#625b52]">
-          Colour
-          <input
-            type="color"
-            value={gridColor}
-            onChange={(e) => setGridColor(e.target.value)}
-            className="h-7 w-7 cursor-pointer rounded border border-[#e7dfd4]"
-          />
-        </label>
-
-        <button
-          type="button"
-          onClick={resetCanvas}
-          className="ml-auto inline-flex items-center gap-2 rounded-lg border border-[#e7dfd4] bg-white px-3 py-2.5 text-sm text-[#514a42] transition hover:border-[#C8A165]"
-          aria-label="Reset"
-        >
-          <RotateCcw className="h-4 w-4" />
-        </button>
+          <label className="flex items-center gap-2 text-sm text-muted">
+            Colour
+            <input
+              type="color"
+              value={gridColor}
+              onChange={(e) => setGridColor(e.target.value)}
+              className="h-7 w-7 cursor-pointer rounded border border-border"
+            />
+          </label>
+        </div>
       </div>
 
-      {/* Canvas */}
-      <div className="overflow-hidden rounded-2xl border border-[#e9e1d6] bg-white">
+      {/* Canvas — responsive height */}
+      <div className="overflow-hidden rounded-2xl border border-border bg-white">
         <canvas
           ref={canvasRef}
-          className="h-[500px] w-full sm:h-[600px]"
+          className="h-[60vw] max-h-[600px] min-h-[280px] w-full sm:h-[500px]"
         />
       </div>
 
-      {/* Instructions */}
       {!image && (
-        <p className="text-center text-sm text-[#8b8175]">
+        <p className="text-center text-sm text-subtle">
           Upload a reference photo, then adjust the grid size to match your
           drawing paper. Use the grid squares to transfer proportions accurately.
         </p>

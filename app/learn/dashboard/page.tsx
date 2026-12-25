@@ -72,18 +72,17 @@ export default async function LearnerDashboardPage() {
         {/* Welcome */}
         <section className="pb-8">
           <div className="flex items-start gap-3">
-            <Sparkles className="mt-1 h-6 w-6 text-[#b18a52]" />
+            <Sparkles className="mt-1 h-6 w-6 text-gold-muted" />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b18a52]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-muted">
                 Learning Studio
               </p>
               <h1
-                className="mt-2 text-3xl font-semibold text-[#222]"
-                style={{ fontFamily: "var(--font-playfair)" }}
+                className="font-display mt-2 text-3xl font-semibold text-charcoal"
               >
                 Welcome back, {firstName}.
               </h1>
-              <p className="mt-3 max-w-2xl text-sm leading-6 text-[#77716a]">
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
                 Continue your pencil sketching journey. Pick up where you
                 left off or explore something new.
               </p>
@@ -92,19 +91,18 @@ export default async function LearnerDashboardPage() {
         </section>
 
         {/* Quick start */}
-        <section className="rounded-2xl border border-[#e9d9bd] bg-[#fbf6ed] p-6 sm:p-8">
-          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b18a52]">
+        <section className="rounded-2xl border border-border-dark bg-gold-bg p-6 sm:p-8">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-muted">
             Recommended next step
           </h2>
           <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h3
-                className="text-xl font-semibold text-[#332c23]"
-                style={{ fontFamily: "var(--font-playfair)" }}
+                className="font-display text-xl font-semibold text-charcoal-soft"
               >
                 Start with your first tutorial
               </h3>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-[#746858]">
+              <p className="mt-2 max-w-xl text-sm leading-6 text-body">
                 Begin with the fundamentals — learn about pencil grades,
                 paper types, and basic strokes before moving on to your
                 first complete drawing.
@@ -112,7 +110,7 @@ export default async function LearnerDashboardPage() {
             </div>
             <Link
               href="/learn/tutorials"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#292622] px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#443a30]"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-charcoal-soft px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-charcoal-hover"
             >
               <BookOpen className="h-5 w-5" />
               Browse Tutorials
@@ -125,18 +123,18 @@ export default async function LearnerDashboardPage() {
           {quickLinks.map((link) => (
             <article
               key={link.href}
-              className="rounded-2xl border border-[#e9e1d6] bg-white p-6 transition hover:shadow-md"
+              className="rounded-2xl border border-border bg-white p-6 transition hover:shadow-md"
             >
-              <link.icon className="h-6 w-6 text-[#b18a52]" />
-              <h3 className="mt-4 text-base font-semibold text-[#292622]">
+              <link.icon className="h-6 w-6 text-gold-muted" />
+              <h3 className="mt-4 text-base font-semibold text-charcoal-soft">
                 {link.title}
               </h3>
-              <p className="mt-2 text-sm leading-6 text-[#77716a]">
+              <p className="mt-2 text-sm leading-6 text-muted">
                 {link.description}
               </p>
               <Link
                 href={link.href}
-                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-[#98713d] hover:underline"
+                className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-gold-text hover:underline"
               >
                 {link.cta}
                 <ArrowRight className="h-4 w-4" />
@@ -146,10 +144,10 @@ export default async function LearnerDashboardPage() {
         </div>
 
         {/* Back to main site */}
-        <section className="mt-10 border-t border-[#eee7dd] pt-6">
+        <section className="mt-10 border-t border-border pt-6">
           <Link
             href="/"
-            className="text-sm text-[#928a80] transition hover:text-[#a17b45]"
+            className="text-sm text-subtle transition hover:text-gold-text"
           >
             &larr; Back to PREM&apos;S Pencil Sketches
           </Link>

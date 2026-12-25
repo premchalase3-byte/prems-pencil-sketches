@@ -73,14 +73,14 @@ export default async function TutorialPage({
         {/* Back link */}
         <Link
           href="/learn/tutorials"
-          className="mb-6 inline-flex items-center gap-2 text-sm text-[#928a80] transition hover:text-[#98713d]"
+          className="mb-6 inline-flex items-center gap-2 text-sm text-subtle transition hover:text-gold-text"
         >
           <ArrowLeft className="h-4 w-4" />
           All tutorials
         </Link>
 
         {/* Header */}
-        <header className="border-b border-[#e9e1d6] pb-6">
+        <header className="border-b border-border pb-6">
           <div className="flex flex-wrap items-center gap-3">
             <span
               className={`rounded-full px-2.5 py-1 text-[11px] font-medium capitalize ${
@@ -89,40 +89,39 @@ export default async function TutorialPage({
             >
               {tutorial.difficulty}
             </span>
-            <span className="text-xs text-[#8b8175]">
+            <span className="text-xs text-subtle">
               {tutorial.category}
             </span>
-            <span className="flex items-center gap-1 text-xs text-[#8b8175]">
+            <span className="flex items-center gap-1 text-xs text-subtle">
               <Clock className="h-3.5 w-3.5" />
               {tutorial.estimatedMinutes} min
             </span>
           </div>
 
           <h1
-            className="mt-4 text-3xl font-semibold text-[#222]"
-            style={{ fontFamily: "var(--font-playfair)" }}
+            className="font-display mt-4 text-3xl font-semibold text-charcoal"
           >
             {tutorial.title}
           </h1>
 
-          <p className="mt-3 text-sm leading-6 text-[#5a554e]">
+          <p className="mt-3 text-sm leading-6 text-body">
             {tutorial.description}
           </p>
         </header>
 
         {/* Materials */}
-        <section className="mt-8 rounded-2xl border border-[#e9e1d6] bg-white p-6">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-[#332c23]">
-            <Package className="h-4 w-4 text-[#b18a52]" />
+        <section className="mt-8 rounded-2xl border border-border bg-white p-6">
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-charcoal-soft">
+            <Package className="h-4 w-4 text-gold-muted" />
             Materials needed
           </h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {tutorial.materials.map((material) => (
               <li
                 key={material}
-                className="flex items-center gap-2 text-sm text-[#5a554e]"
+                className="flex items-center gap-2 text-sm text-body"
               >
-                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[#b18a52]" />
+                <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-gold-muted" />
                 {material}
               </li>
             ))}
@@ -132,8 +131,7 @@ export default async function TutorialPage({
         {/* Steps */}
         <section className="mt-8 space-y-6">
           <h2
-            className="text-xl font-semibold text-[#222]"
-            style={{ fontFamily: "var(--font-playfair)" }}
+            className="font-display text-xl font-semibold text-charcoal"
           >
             Step-by-Step Instructions
           </h2>
@@ -141,7 +139,7 @@ export default async function TutorialPage({
           {tutorial.steps.map((step) => (
             <article
               key={step.stepNumber}
-              className="rounded-2xl border border-[#e9e1d6] bg-white p-6"
+              className="rounded-2xl border border-border bg-white p-6"
             >
               <div className="flex items-start gap-4">
                 <StepCompleteButton
@@ -150,16 +148,16 @@ export default async function TutorialPage({
                   initialCompleted={completedSteps.has(step.stepNumber)}
                 />
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-semibold text-[#292622]">
+                  <h3 className="text-base font-semibold text-charcoal-soft">
                     {step.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-7 text-[#5a554e]">
+                  <p className="mt-2 text-sm leading-7 text-body">
                     {step.instruction}
                   </p>
 
                   {step.tips.length > 0 && (
-                    <div className="mt-4 rounded-xl bg-[#fbf6ed] p-4">
-                      <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#b18a52]">
+                    <div className="mt-4 rounded-xl bg-gold-bg p-4">
+                      <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-gold-muted">
                         <Lightbulb className="h-3.5 w-3.5" />
                         Tips
                       </p>
@@ -167,7 +165,7 @@ export default async function TutorialPage({
                         {step.tips.map((tip, i) => (
                           <li
                             key={i}
-                            className="text-sm leading-6 text-[#746858]"
+                            className="text-sm leading-6 text-body"
                           >
                             &bull; {tip}
                           </li>
@@ -182,10 +180,10 @@ export default async function TutorialPage({
         </section>
 
         {/* Navigation */}
-        <nav className="mt-10 flex items-center justify-between border-t border-[#e9e1d6] pt-6">
+        <nav className="mt-10 flex items-center justify-between border-t border-border pt-6">
           <Link
             href="/learn/tutorials"
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#98713d] hover:underline"
+            className="inline-flex items-center gap-2 text-sm font-medium text-gold-text hover:underline"
           >
             <ArrowLeft className="h-4 w-4" />
             All tutorials

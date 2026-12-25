@@ -107,43 +107,42 @@ export default function CreateOrderForm() {
 
   if (created) {
     return (
-      <section className="rounded-2xl border border-[#e9dfd1] bg-white p-6 shadow-sm sm:p-9">
+      <section className="rounded-2xl border border-border-dark bg-white p-6 shadow-sm sm:p-9">
         <div className="text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-50 text-3xl text-green-700">
             ✓
           </div>
 
           <h2
-            className="mt-5 text-2xl font-semibold text-[#292622]"
-            style={{ fontFamily: "var(--font-playfair)" }}
+            className="font-display mt-5 text-2xl font-semibold text-charcoal-soft"
           >
             Order created successfully!
           </h2>
 
-          <p className="mt-2 text-sm text-[#77716a]">
+          <p className="mt-2 text-sm text-muted">
             The order has been saved to your database.
           </p>
         </div>
 
-        <div className="mt-8 rounded-xl border border-[#e9dfd1] bg-[#fbf8f3] p-5">
-          <p className="text-xs font-semibold uppercase tracking-widest text-[#98713d]">
+        <div className="mt-8 rounded-xl border border-border-dark bg-cream p-5">
+          <p className="text-xs font-semibold uppercase tracking-widest text-gold-text">
             Customer tracking code
           </p>
 
-          <p className="mt-3 break-all text-center text-2xl font-bold tracking-wider text-[#292622]">
+          <p className="mt-3 break-all text-center text-2xl font-bold tracking-wider text-charcoal-soft">
             {created.trackingCode}
           </p>
 
           <button
             type="button"
             onClick={copyTrackingCode}
-            className="mt-5 w-full rounded-lg bg-[#292622] px-5 py-3 text-sm font-semibold text-white hover:bg-[#443a30]"
+            className="mt-5 w-full rounded-lg bg-charcoal-soft px-5 py-3 text-sm font-semibold text-white hover:bg-charcoal-hover"
           >
             {copied ? "Copied!" : "Copy tracking code"}
           </button>
         </div>
 
-        <div className="mt-6 space-y-3 text-sm text-[#625b52]">
+        <div className="mt-6 space-y-3 text-sm text-muted">
           <p>
             <strong>Customer:</strong> {created.order.customerName}
           </p>
@@ -170,7 +169,7 @@ export default function CreateOrderForm() {
         <div className="mt-7 grid gap-3 sm:grid-cols-2">
           <Link
             href="/admin/dashboard"
-            className="rounded-lg border border-[#d9cbbc] px-5 py-3 text-center text-sm font-semibold text-[#55483b] hover:bg-[#faf7f2]"
+            className="rounded-lg border border-border-dark px-5 py-3 text-center text-sm font-semibold text-body hover:bg-cream"
           >
             Back to dashboard
           </Link>
@@ -182,7 +181,7 @@ export default function CreateOrderForm() {
               setCopied(false);
               setError("");
             }}
-            className="rounded-lg bg-[#292622] px-5 py-3 text-sm font-semibold text-white hover:bg-[#443a30]"
+            className="rounded-lg bg-charcoal-soft px-5 py-3 text-sm font-semibold text-white hover:bg-charcoal-hover"
           >
             Create another order
           </button>
@@ -192,17 +191,17 @@ export default function CreateOrderForm() {
   }
 
   const inputClass =
-    "mt-2 w-full rounded-lg border border-[#e4dbcf] bg-white px-4 py-3 text-sm text-[#292622] outline-none transition focus:border-[#b18a52] focus:ring-2 focus:ring-[#b18a52]/10";
+    "mt-2 w-full rounded-lg border border-border-dark bg-white px-4 py-3 text-sm text-charcoal-soft outline-none transition focus:border-gold-muted focus:ring-2 focus:ring-gold-muted/10";
 
-  const labelClass = "text-sm font-medium text-[#4a4239]";
+  const labelClass = "text-sm font-medium text-charcoal-soft";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="space-y-7 rounded-2xl border border-[#e9dfd1] bg-white p-5 shadow-sm sm:p-8"
+      className="space-y-7 rounded-2xl border border-border-dark bg-white p-5 shadow-sm sm:p-8"
     >
       <section>
-        <h2 className="text-lg font-semibold text-[#292622]">
+        <h2 className="text-lg font-semibold text-charcoal-soft">
           Customer information
         </h2>
 
@@ -236,10 +235,10 @@ export default function CreateOrderForm() {
         </div>
       </section>
 
-      <div className="border-t border-[#eee7dd]" />
+      <div className="border-t border-border" />
 
       <section>
-        <h2 className="text-lg font-semibold text-[#292622]">
+        <h2 className="text-lg font-semibold text-charcoal-soft">
           Artwork details
         </h2>
 
@@ -283,8 +282,8 @@ export default function CreateOrderForm() {
             <label
               className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition ${
                 form.framing === "framed"
-                  ? "border-[#b18a52] bg-[#fbf8f3]"
-                  : "border-[#e4dbcf] bg-white hover:border-[#c9b99f]"
+                  ? "border-gold-muted bg-cream"
+                  : "border-border-dark bg-white hover:border-border-dark"
               }`}
             >
               <input
@@ -293,14 +292,14 @@ export default function CreateOrderForm() {
                 value="framed"
                 checked={form.framing === "framed"}
                 onChange={(e) => updateField("framing", e.target.value)}
-                className="h-4 w-4 accent-[#98713d]"
+                className="h-4 w-4 accent-gold-text"
               />
 
               <span>
-                <span className="block text-sm font-semibold text-[#403a33]">
+                <span className="block text-sm font-semibold text-charcoal-soft">
                   Framed
                 </span>
-                <span className="mt-1 block text-xs text-[#8b8175]">
+                <span className="mt-1 block text-xs text-subtle">
                   Artwork supplied with a frame
                 </span>
               </span>
@@ -309,8 +308,8 @@ export default function CreateOrderForm() {
             <label
               className={`flex cursor-pointer items-center gap-3 rounded-xl border p-4 transition ${
                 form.framing === "frameless"
-                  ? "border-[#b18a52] bg-[#fbf8f3]"
-                  : "border-[#e4dbcf] bg-white hover:border-[#c9b99f]"
+                  ? "border-gold-muted bg-cream"
+                  : "border-border-dark bg-white hover:border-border-dark"
               }`}
             >
               <input
@@ -319,14 +318,14 @@ export default function CreateOrderForm() {
                 value="frameless"
                 checked={form.framing === "frameless"}
                 onChange={(e) => updateField("framing", e.target.value)}
-                className="h-4 w-4 accent-[#98713d]"
+                className="h-4 w-4 accent-gold-text"
               />
 
               <span>
-                <span className="block text-sm font-semibold text-[#403a33]">
+                <span className="block text-sm font-semibold text-charcoal-soft">
                   Frameless
                 </span>
-                <span className="mt-1 block text-xs text-[#8b8175]">
+                <span className="mt-1 block text-xs text-subtle">
                   Artwork supplied without a frame
                 </span>
               </span>
@@ -347,10 +346,10 @@ export default function CreateOrderForm() {
         </label>
       </section>
 
-      <div className="border-t border-[#eee7dd]" />
+      <div className="border-t border-border" />
 
       <section>
-        <h2 className="text-lg font-semibold text-[#292622]">
+        <h2 className="text-lg font-semibold text-charcoal-soft">
           Payment and delivery
         </h2>
 
@@ -395,15 +394,15 @@ export default function CreateOrderForm() {
           </label>
         </div>
 
-        <p className="mt-3 text-xs text-[#8b8175]">
+        <p className="mt-3 text-xs text-subtle">
           Balance payment is calculated automatically.
         </p>
       </section>
 
-      <div className="border-t border-[#eee7dd]" />
+      <div className="border-t border-border" />
 
       <section>
-        <h2 className="text-lg font-semibold text-[#292622]">
+        <h2 className="text-lg font-semibold text-charcoal-soft">
           Private admin notes
         </h2>
 
@@ -416,7 +415,7 @@ export default function CreateOrderForm() {
           placeholder="Notes visible only to you..."
         />
 
-        <p className="mt-2 text-xs text-[#8b8175]">
+        <p className="mt-2 text-xs text-subtle">
           These notes will not be shown to customers.
         </p>
       </section>
@@ -433,12 +432,12 @@ export default function CreateOrderForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-xl bg-[#292622] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#443a30] disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-xl bg-charcoal-soft px-6 py-4 text-sm font-semibold text-white transition hover:bg-charcoal-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? "Creating order..." : "Create order"}
       </button>
 
-      <p className="text-center text-xs text-[#8b8175]">
+      <p className="text-center text-xs text-subtle">
         A unique tracking code will be generated automatically.
       </p>
     </form>

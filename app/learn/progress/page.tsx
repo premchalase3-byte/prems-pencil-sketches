@@ -53,18 +53,17 @@ export default async function ProgressPage() {
       <div className="mx-auto max-w-4xl">
         <section className="pb-8">
           <div className="flex items-start gap-3">
-            <BarChart3 className="mt-1 h-6 w-6 text-[#b18a52]" />
+            <BarChart3 className="mt-1 h-6 w-6 text-gold-muted" />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b18a52]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-muted">
                 Learning Studio
               </p>
               <h1
-                className="mt-2 text-3xl font-semibold text-[#222]"
-                style={{ fontFamily: "var(--font-playfair)" }}
+                className="font-display mt-2 text-3xl font-semibold text-charcoal"
               >
                 Your Progress
               </h1>
-              <p className="mt-3 text-sm leading-6 text-[#77716a]">
+              <p className="mt-3 text-sm leading-6 text-muted">
                 Track your learning journey across all tutorials and
                 exercises.
               </p>
@@ -101,23 +100,23 @@ export default async function ProgressPage() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="rounded-2xl border border-[#e9e1d6] bg-white p-5 text-center"
+              className="rounded-2xl border border-border bg-white p-5 text-center"
             >
-              <p className="text-2xl font-bold text-[#332c23]">
+              <p className="text-2xl font-bold text-charcoal-soft">
                 {stat.value}
               </p>
-              <p className="mt-1 text-sm font-medium text-[#625b52]">
+              <p className="mt-1 text-sm font-medium text-muted">
                 {stat.label}
               </p>
-              <p className="text-xs text-[#8b8175]">{stat.sub}</p>
+              <p className="text-xs text-subtle">{stat.sub}</p>
             </div>
           ))}
         </div>
 
         {/* Tutorial list with progress */}
         <section className="space-y-4">
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-[#332c23]">
-            <BookOpen className="h-5 w-5 text-[#b18a52]" />
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-charcoal-soft">
+            <BookOpen className="h-5 w-5 text-gold-muted" />
             All Tutorials
           </h2>
 
@@ -137,23 +136,23 @@ export default async function ProgressPage() {
               <Link
                 key={tutorial.slug}
                 href={`/learn/tutorials/${tutorial.slug}`}
-                className="group flex items-center gap-4 rounded-2xl border border-[#e9e1d6] bg-white p-5 transition hover:border-[#C8A165] hover:shadow-md"
+                className="group flex items-center gap-4 rounded-2xl border border-border bg-white p-5 transition hover:border-gold hover:shadow-md"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#f1e8d9]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold-light">
                   {isComplete ? (
                     <CheckCircle2 className="h-6 w-6 text-green-600" />
                   ) : (
-                    <span className="text-sm font-bold text-[#98713d]">
+                    <span className="text-sm font-bold text-gold-text">
                       {percentage}%
                     </span>
                   )}
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-sm font-semibold text-[#292622] group-hover:text-[#98713d]">
+                  <h3 className="text-sm font-semibold text-charcoal-soft group-hover:text-gold-text">
                     {tutorial.title}
                   </h3>
-                  <div className="mt-1 flex items-center gap-3 text-xs text-[#8b8175]">
+                  <div className="mt-1 flex items-center gap-3 text-xs text-subtle">
                     <span className="capitalize">
                       {tutorial.difficulty}
                     </span>
@@ -166,23 +165,23 @@ export default async function ProgressPage() {
                     </span>
                   </div>
                   {/* Progress bar */}
-                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-[#eee7dd]">
+                  <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-border">
                     <div
                       className={`h-full rounded-full transition-all ${
-                        isComplete ? "bg-green-500" : "bg-[#C8A165]"
+                        isComplete ? "bg-green-500" : "bg-gold"
                       }`}
                       style={{ width: `${percentage}%` }}
                     />
                   </div>
                 </div>
 
-                <ArrowRight className="h-4 w-4 shrink-0 text-[#b18a52] opacity-0 transition group-hover:opacity-100" />
+                <ArrowRight className="h-4 w-4 shrink-0 text-gold-muted opacity-0 transition group-hover:opacity-100" />
               </Link>
             );
           })}
 
           {tutorials.length === 0 && (
-            <p className="rounded-2xl border border-[#e9e1d6] bg-white p-8 text-center text-sm text-[#77716a]">
+            <p className="rounded-2xl border border-border bg-white p-8 text-center text-sm text-muted">
               No tutorials available yet.
             </p>
           )}

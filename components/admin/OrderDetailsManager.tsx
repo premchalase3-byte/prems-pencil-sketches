@@ -381,7 +381,7 @@ export default function OrderDetailsManager({
 
   if (loading) {
     return (
-      <div className="rounded-2xl border border-[#e8dfd3] bg-white p-12 text-center text-sm text-[#77716a]">
+      <div className="rounded-2xl border border-border-dark bg-white p-12 text-center text-sm text-muted">
         <Loader2 className="mx-auto mb-3 animate-spin" size={24} />
         Loading order details...
       </div>
@@ -414,32 +414,32 @@ export default function OrderDetailsManager({
   return (
     <div className="space-y-6">
       {/* Order information */}
-      <section className="rounded-2xl border border-[#e8dfd3] bg-white p-5 sm:p-7">
+      <section className="rounded-2xl border border-border-dark bg-white p-5 sm:p-7">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <span className="rounded-full bg-[#f3eee6] px-3 py-1 text-xs font-semibold capitalize text-[#80613a]">
+            <span className="rounded-full bg-cream-dark px-3 py-1 text-xs font-semibold capitalize text-gold-text">
               {order.orderStatus}
             </span>
 
-            <h2 className="mt-4 text-2xl font-semibold text-[#292622]">
+            <h2 className="mt-4 text-2xl font-semibold text-charcoal-soft">
               {order.customer.name}
             </h2>
 
-            <p className="mt-1 text-sm text-[#77716a]">
+            <p className="mt-1 text-sm text-muted">
               {order.customer.phone}
             </p>
           </div>
 
           <Link
             href="/admin/orders"
-            className="inline-flex items-center gap-2 text-sm text-[#98713d] hover:underline"
+            className="inline-flex items-center gap-2 text-sm text-gold-text hover:underline"
           >
             <ArrowLeft size={15} />
             Back to orders
           </Link>
         </div>
 
-        <div className="mt-6 grid grid-cols-2 gap-5 border-t border-[#eee8df] pt-6 sm:grid-cols-3">
+        <div className="mt-6 grid grid-cols-2 gap-5 border-t border-border pt-6 sm:grid-cols-3">
           <Info label="Artwork" value={order.artwork.type} />
           <Info label="Size" value={order.artwork.size} />
           <Info
@@ -459,9 +459,9 @@ export default function OrderDetailsManager({
         </div>
 
         {order.artwork.description && (
-          <div className="mt-6 border-t border-[#eee8df] pt-5">
-            <p className="text-xs text-[#999187]">Artwork requirements</p>
-            <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#51483d]">
+          <div className="mt-6 border-t border-border pt-5">
+            <p className="text-xs text-subtle">Artwork requirements</p>
+            <p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-charcoal-soft">
               {order.artwork.description}
             </p>
           </div>
@@ -469,34 +469,34 @@ export default function OrderDetailsManager({
       </section>
 
       {/* Tracking code management */}
-      <section className="rounded-2xl border border-[#e8dfd3] bg-white p-5 sm:p-7">
+      <section className="rounded-2xl border border-border-dark bg-white p-5 sm:p-7">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[#f3eee6] text-[#98713d]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-cream-dark text-gold-text">
             <KeyRound size={19} />
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b18a52]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-muted">
               Customer tracking
             </p>
-            <h2 className="mt-1 text-xl font-semibold text-[#292622]">
+            <h2 className="mt-1 text-xl font-semibold text-charcoal-soft">
               Tracking ID
             </h2>
           </div>
         </div>
 
         {trackingLoading ? (
-          <div className="mt-6 flex items-center gap-2 text-sm text-[#77716a]">
+          <div className="mt-6 flex items-center gap-2 text-sm text-muted">
             <Loader2 size={18} className="animate-spin" />
             Retrieving tracking code...
           </div>
         ) : trackingNeedsSetup ? (
-          <div className="mt-6 rounded-xl border border-[#e8dfd3] bg-[#fcfaf7] p-4 sm:p-5">
-            <p className="text-sm font-semibold text-[#403a33]">
+          <div className="mt-6 rounded-xl border border-border-dark bg-cream p-4 sm:p-5">
+            <p className="text-sm font-semibold text-charcoal-soft">
               Existing order — tracking code setup required
             </p>
 
-            <p className="mt-2 text-sm leading-6 text-[#77716a]">
+            <p className="mt-2 text-sm leading-6 text-muted">
               Enter the original tracking code that was generated when this
               order was created. The system will verify it against the stored
               hash before securely saving it. The code cannot be recovered from
@@ -509,13 +509,13 @@ export default function OrderDetailsManager({
               onChange={(event) => setTrackingCodeInput(event.target.value)}
               placeholder="Enter original tracking code"
               autoComplete="off"
-              className="mt-4 w-full rounded-lg border border-[#e8dfd3] bg-white px-4 py-3 text-sm uppercase outline-none focus:border-[#b18a52]"
+              className="mt-4 w-full rounded-lg border border-border-dark bg-white px-4 py-3 text-sm uppercase outline-none focus:border-gold-muted"
             />
 
             <button
               onClick={saveExistingTrackingCode}
               disabled={trackingSaving || !trackingCodeInput.trim()}
-              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#292622] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#443a30] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+              className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-charcoal-soft px-5 py-3 text-sm font-semibold text-white transition hover:bg-charcoal-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
               {trackingSaving ? (
                 <>
@@ -531,20 +531,20 @@ export default function OrderDetailsManager({
             </button>
           </div>
         ) : trackingCode ? (
-          <div className="mt-6 rounded-xl border border-[#e8dfd3] bg-[#fcfaf7] p-4 sm:p-5">
-            <p className="text-xs text-[#999187]">
+          <div className="mt-6 rounded-xl border border-border-dark bg-cream p-4 sm:p-5">
+            <p className="text-xs text-subtle">
               Customer's tracking code
             </p>
 
             <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <p className="min-w-0 flex-1 break-all font-mono text-lg font-semibold tracking-wider text-[#292622]">
+              <p className="min-w-0 flex-1 break-all font-mono text-lg font-semibold tracking-wider text-charcoal-soft">
                 {trackingCode}
               </p>
 
               <button
                 onClick={copyTrackingCode}
                 disabled={copying}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#292622] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#443a30] disabled:opacity-60"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-charcoal-soft px-5 py-3 text-sm font-semibold text-white transition hover:bg-charcoal-hover disabled:opacity-60"
               >
                 {copying ? (
                   <Loader2 size={16} className="animate-spin" />
@@ -555,19 +555,19 @@ export default function OrderDetailsManager({
               </button>
             </div>
 
-            <p className="mt-3 text-xs leading-5 text-[#8b8175]">
+            <p className="mt-3 text-xs leading-5 text-subtle">
               Copy this code and manually share it with the customer through
               WhatsApp.
             </p>
           </div>
         ) : (
           <div className="mt-5">
-            <p className="text-sm text-[#77716a]">
+            <p className="text-sm text-muted">
               Tracking code is currently unavailable.
             </p>
             <button
               onClick={loadTrackingCode}
-              className="mt-2 text-sm font-semibold text-[#98713d] hover:underline"
+              className="mt-2 text-sm font-semibold text-gold-text hover:underline"
             >
               Try again
             </button>
@@ -589,47 +589,47 @@ export default function OrderDetailsManager({
       </section>
 
       {/* Production overview */}
-      <section className="rounded-2xl border border-[#e8dfd3] bg-white p-5 sm:p-7">
+      <section className="rounded-2xl border border-border-dark bg-white p-5 sm:p-7">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b18a52]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-muted">
               Production overview
             </p>
-            <h2 className="mt-2 text-xl font-semibold text-[#292622]">
+            <h2 className="mt-2 text-xl font-semibold text-charcoal-soft">
               Artwork progress
             </h2>
           </div>
 
-          <span className="text-3xl font-semibold text-[#98713d]">
+          <span className="text-3xl font-semibold text-gold-text">
             {progress}%
           </span>
         </div>
 
-        <div className="mt-5 h-2.5 overflow-hidden rounded-full bg-[#eee8df]">
+        <div className="mt-5 h-2.5 overflow-hidden rounded-full bg-border">
           <div
-            className="h-full rounded-full bg-[#b18a52] transition-all"
+            className="h-full rounded-full bg-gold-muted transition-all"
             style={{ width: `${progress}%` }}
           />
         </div>
 
-        <p className="mt-3 text-xs text-[#8b8175]">
+        <p className="mt-3 text-xs text-subtle">
           {completedProduction} of {totalProduction} artwork production stages
           completed.
         </p>
       </section>
 
       {/* Stage control */}
-      <section className="rounded-2xl border border-[#e8dfd3] bg-white p-5 sm:p-7">
+      <section className="rounded-2xl border border-border-dark bg-white p-5 sm:p-7">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b18a52]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-muted">
             Stage control
           </p>
 
-          <h2 className="mt-2 text-xl font-semibold text-[#292622]">
+          <h2 className="mt-2 text-xl font-semibold text-charcoal-soft">
             Manage all 13 order stages
           </h2>
 
-          <p className="mt-2 text-sm leading-6 text-[#77716a]">
+          <p className="mt-2 text-sm leading-6 text-muted">
             Select the current status of each milestone. Only one stage can be
             marked In Progress at a time.
           </p>
@@ -643,7 +643,7 @@ export default function OrderDetailsManager({
 
             return (
               <div key={category.key}>
-                <h3 className="mb-4 border-b border-[#eee8df] pb-3 text-sm font-semibold text-[#51483d]">
+                <h3 className="mb-4 border-b border-border pb-3 text-sm font-semibold text-charcoal-soft">
                   {category.title}
                 </h3>
 
@@ -657,10 +657,10 @@ export default function OrderDetailsManager({
                         <div
                           className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
                             stage.status === "completed"
-                              ? "bg-[#98713d] text-white"
+                              ? "bg-gold-text text-white"
                               : stage.status === "in_progress"
-                                ? "bg-[#f5eddf] text-[#98713d]"
-                                : "bg-[#f2f0ed] text-[#999187]"
+                                ? "bg-cream-dark text-gold-text"
+                                : "bg-cream-dark text-subtle"
                           }`}
                         >
                           {stage.status === "completed" ? (
@@ -675,11 +675,11 @@ export default function OrderDetailsManager({
                         </div>
 
                         <div>
-                          <p className="text-sm font-medium text-[#403a33]">
+                          <p className="text-sm font-medium text-charcoal-soft">
                             {stage.label}
                           </p>
 
-                          <p className="mt-1 text-xs capitalize text-[#999187]">
+                          <p className="mt-1 text-xs capitalize text-subtle">
                             {stage.status.replace("_", " ")}
                           </p>
                         </div>
@@ -693,7 +693,7 @@ export default function OrderDetailsManager({
                             event.target.value as StageStatus
                           )
                         }
-                        className="w-full rounded-lg border border-[#e8dfd3] bg-[#fcfaf7] px-3 py-2.5 text-sm outline-none focus:border-[#b18a52] sm:w-44"
+                        className="w-full rounded-lg border border-border-dark bg-cream px-3 py-2.5 text-sm outline-none focus:border-gold-muted sm:w-44"
                       >
                         {statusOptions.map((option) => (
                           <option key={option.value} value={option.value}>
@@ -722,11 +722,11 @@ export default function OrderDetailsManager({
           </div>
         )}
 
-        <div className="mt-7 border-t border-[#eee8df] pt-6">
+        <div className="mt-7 border-t border-border pt-6">
           <button
             onClick={saveStages}
             disabled={saving || deleting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#292622] px-6 py-4 text-sm font-semibold text-white transition hover:bg-[#443a30] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-charcoal-soft px-6 py-4 text-sm font-semibold text-white transition hover:bg-charcoal-hover disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
           >
             {saving ? (
               <>
@@ -750,11 +750,11 @@ export default function OrderDetailsManager({
             Danger zone
           </p>
 
-          <h2 className="mt-2 text-xl font-semibold text-[#292622]">
+          <h2 className="mt-2 text-xl font-semibold text-charcoal-soft">
             Permanently delete this order
           </h2>
 
-          <p className="mt-2 text-sm leading-6 text-[#77716a]">
+          <p className="mt-2 text-sm leading-6 text-muted">
             This permanently removes the order and its embedded customer
             information from the database. Associated audit logs will also be
             deleted where cleanup succeeds. The customer's tracking code will
@@ -793,8 +793,8 @@ function Info({
 }) {
   return (
     <div className="min-w-0">
-      <p className="text-xs text-[#999187]">{label}</p>
-      <p className="mt-1 break-words text-sm font-medium text-[#403a33]">
+      <p className="text-xs text-subtle">{label}</p>
+      <p className="mt-1 break-words text-sm font-medium text-charcoal-soft">
         {value}
       </p>
     </div>

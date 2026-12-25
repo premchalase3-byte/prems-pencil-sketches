@@ -1,21 +1,18 @@
 export default function CTA() {
   return (
-    <section className="py-32 px-6 bg-[#222222] text-white">
-      <div className="max-w-4xl mx-auto text-center">
-        <p className="uppercase tracking-[0.3em] text-[#C8A165] text-sm">
+    <section className="bg-charcoal px-5 py-20 text-white sm:py-32">
+      <div className="mx-auto max-w-4xl text-center">
+        <p className="text-xs uppercase tracking-[0.3em] text-gold sm:text-sm">
           Ready To Order?
         </p>
 
-        <h2
-          className="text-4xl md:text-6xl mt-6 mb-8"
-          style={{ fontFamily: "var(--font-playfair)" }}
-        >
+        <h2 className="font-display mt-5 text-2xl sm:mt-6 sm:text-4xl md:text-6xl">
           Turn Your Favorite
           <br />
           Photo Into Art
         </h2>
 
-        <p className="text-gray-300 max-w-2xl mx-auto mb-10">
+        <p className="mx-auto mt-5 max-w-2xl text-sm text-gray-300 sm:mt-6 sm:text-base">
           Handmade pencil portraits crafted with care and delivered
           across India.
         </p>
@@ -24,12 +21,12 @@ export default function CTA() {
           href="https://wa.me/917760973219"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-block bg-[#C8A165] text-white px-10 py-5 rounded-full text-lg hover:scale-105 transition"
+          className="mt-8 inline-block rounded-full bg-gold px-8 py-4 text-sm font-medium text-white transition hover:bg-gold-hover sm:mt-10 sm:px-10 sm:py-5 sm:text-lg"
         >
           Order On WhatsApp
         </a>
 
-        <div className="mt-12 flex flex-col md:flex-row justify-center gap-8 text-sm text-gray-400">
+        <div className="mt-8 flex flex-col justify-center gap-4 text-sm text-gray-400 sm:mt-12 sm:flex-row sm:gap-8">
           <span>✓ Handmade Artwork</span>
           <span>✓ Delivered Across India</span>
           <span>✓ Premium Quality</span>

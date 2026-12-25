@@ -1,37 +1,28 @@
 import FadeIn from "./FadeIn";
+
+const stats = [
+  { value: "100+", label: "Portraits Created" },
+  { value: "4.9★", label: "Customer Rating" },
+  { value: "2", label: "International Orders" },
+  { value: "6+", label: "Cities Served" },
+  { value: "100%", label: "Handmade Artwork" },
+];
+
 export default function Stats() {
   return (
     <FadeIn>
-    <section className="py-20 bg-[#EFE8DD]">
-      <div className="max-w-6xl mx-auto px-6">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-8 text-center">
-          <div>
-            <h3 className="text-4xl font-bold">100+</h3>
-            <p className="mt-2 text-gray-600">Portraits Created</p>
-          </div>
-
-          <div>
-            <h3 className="text-4xl font-bold">4.9★</h3>
-            <p className="mt-2 text-gray-600">Customer Rating</p>
-          </div>
-
-          <div>
-            <h3 className="text-4xl font-bold">2</h3>
-            <p className="mt-2 text-gray-600">International Orders</p>
-          </div>
-
-          <div>
-            <h3 className="text-4xl font-bold">6+</h3>
-            <p className="mt-2 text-gray-600">Cities Served</p>
-          </div>
-
-          <div>
-            <h3 className="text-4xl font-bold">100%</h3>
-            <p className="mt-2 text-gray-600">Handmade Artwork</p>
+      <section className="bg-cream-dark py-14 sm:py-20">
+        <div className="mx-auto max-w-6xl px-5">
+          <div className="grid grid-cols-2 gap-6 text-center sm:grid-cols-3 md:grid-cols-5 sm:gap-8">
+            {stats.map((stat) => (
+              <div key={stat.label}>
+                <h3 className="text-2xl font-bold sm:text-4xl">{stat.value}</h3>
+                <p className="mt-1.5 text-sm text-muted">{stat.label}</p>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-    </section>
+      </section>
     </FadeIn>
   );
 }
