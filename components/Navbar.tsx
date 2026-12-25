@@ -41,16 +41,18 @@ export default function Navbar() {
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
             href="/learn"
-            className="hidden rounded-full border border-gold px-3 py-2 text-xs font-medium text-gold-text transition hover:bg-gold-light sm:inline-flex sm:px-4 sm:text-sm"
+            className="inline-flex rounded-full border border-gold px-2.5 py-1.5 text-[11px] font-medium text-gold-text transition hover:bg-gold-light sm:px-4 sm:py-2 sm:text-sm"
           >
-            Learning Studio
+            <span className="sm:hidden">Learn</span>
+            <span className="hidden sm:inline">Learning Studio</span>
           </Link>
 
           <Link
             href="/track"
-            className="hidden rounded-full border border-gold px-3 py-2 text-xs font-medium text-gold-text transition hover:bg-gold-light sm:inline-flex sm:px-4 sm:text-sm"
+            className="inline-flex rounded-full border border-gold px-2.5 py-1.5 text-[11px] font-medium text-gold-text transition hover:bg-gold-light sm:px-4 sm:py-2 sm:text-sm"
           >
-            Track Order
+            <span className="sm:hidden">Track</span>
+            <span className="hidden sm:inline">Track Order</span>
           </Link>
 
           <a
