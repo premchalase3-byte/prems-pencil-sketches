@@ -42,7 +42,7 @@ export default function AdminLoginForm() {
   return (
     <form onSubmit={handleSubmit} className="mt-8 space-y-5">
       <div>
-        <label htmlFor="username" className="mb-2 block text-sm font-medium text-[#444]">
+        <label htmlFor="username" className="mb-2 block text-sm font-medium text-body">
           Admin username
         </label>
         <input
@@ -53,13 +53,13 @@ export default function AdminLoginForm() {
           onChange={(event) => setUsername(event.target.value)}
           required
           maxLength={100}
-          className="w-full rounded-xl border border-[#e5ded3] bg-white px-4 py-3 text-sm outline-none transition focus:border-[#C8A165] focus:ring-2 focus:ring-[#C8A165]/15"
+          className="w-full rounded-xl border border-border-dark bg-white px-4 py-3 text-sm outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15"
           placeholder="Enter your username"
         />
       </div>
 
       <div>
-        <label htmlFor="password" className="mb-2 block text-sm font-medium text-[#444]">
+        <label htmlFor="password" className="mb-2 block text-sm font-medium text-body">
           Password
         </label>
         <input
@@ -71,7 +71,7 @@ export default function AdminLoginForm() {
           onChange={(event) => setPassword(event.target.value)}
           required
           maxLength={200}
-          className="w-full rounded-xl border border-[#e5ded3] bg-white px-4 py-3 text-sm outline-none transition focus:border-[#C8A165] focus:ring-2 focus:ring-[#C8A165]/15"
+          className="w-full rounded-xl border border-border-dark bg-white px-4 py-3 text-sm outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15"
           placeholder="Enter your password"
         />
       </div>
@@ -85,7 +85,7 @@ export default function AdminLoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="flex w-full items-center justify-center gap-2 rounded-full bg-[#222222] px-5 py-3.5 text-sm font-medium text-white transition hover:bg-[#3a332b] disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-5 py-3.5 text-sm font-medium text-white transition hover:bg-charcoal-soft disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <LockKeyhole className="h-4 w-4" />}
         {loading ? "Signing in..." : "Sign in to admin"}

@@ -15,39 +15,38 @@ export const metadata: Metadata = {
 
 export default function TrackOrderPage() {
   return (
-    <main className="min-h-screen bg-[#f8f5f0] px-4 py-10 sm:px-6">
+    <main className="min-h-screen bg-cream px-4 py-10 sm:px-6">
       <div className="mx-auto max-w-3xl">
-        <header className="flex items-center justify-between border-b border-[#e8dfd3] pb-6">
+        <header className="flex items-center justify-between border-b border-border-dark pb-6">
           <Link href="/" className="group">
-            <span className="block text-2xl font-semibold tracking-wide text-[#292622]">
+            <span className="block text-2xl font-semibold tracking-wide text-charcoal-soft">
               PREM&apos;S
             </span>
-            <span className="text-[10px] tracking-[0.25em] text-[#8b8175]">
+            <span className="text-[10px] tracking-[0.25em] text-subtle">
               PENCIL SKETCHES
             </span>
           </Link>
 
           <Link
             href="/"
-            className="text-sm text-[#98713d] transition hover:text-[#70512c]"
+            className="text-sm text-gold-text transition hover:text-gold-text"
           >
             Back to website →
           </Link>
         </header>
 
         <section className="py-12 text-center sm:py-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#b18a52]">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-muted">
             Your artwork journey
           </p>
 
           <h1
-            className="mt-4 text-3xl font-semibold text-[#292622] sm:text-5xl"
-            style={{ fontFamily: "var(--font-playfair)" }}
+            className="font-display mt-4 text-3xl font-semibold text-charcoal-soft sm:text-5xl"
           >
             Track Your Artwork
           </h1>
 
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-[#77716a] sm:text-base">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-7 text-muted sm:text-base">
             From the first outline to the final detailing, follow every
             step of your custom artwork&apos;s journey.
           </p>
@@ -55,8 +54,8 @@ export default function TrackOrderPage() {
 
         <TrackOrderForm />
 
-        <footer className="mt-16 border-t border-[#e8dfd3] py-7 text-center">
-          <p className="text-xs text-[#8b8175]">
+        <footer className="mt-16 border-t border-border-dark py-7 text-center">
+          <p className="text-xs text-subtle">
             Handcrafted with care · PREM&apos;S Pencil Sketches
           </p>
         </footer>

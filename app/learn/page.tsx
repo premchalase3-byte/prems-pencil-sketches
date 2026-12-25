@@ -63,20 +63,19 @@ export default function LearnLandingPage() {
   return (
     <main>
       {/* Hero */}
-      <section className="px-4 pb-16 pt-12 sm:pb-24 sm:pt-20">
+      <section className="px-5 pb-14 pt-10 sm:pb-24 sm:pt-20">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-[#b18a52]">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold-muted">
             Learn from a practising artist
           </p>
 
           <h1
-            className="mt-4 text-4xl font-semibold leading-tight text-[#222] sm:text-5xl lg:text-6xl"
-            style={{ fontFamily: "var(--font-playfair)" }}
+            className="font-display mt-4 text-3xl font-semibold leading-tight text-charcoal sm:text-5xl lg:text-6xl"
           >
             Learn Pencil Sketching
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-7 text-[#5a554e] sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-body sm:mt-6 sm:text-lg">
             From your first pencil stroke to realistic portraits — structured
             tutorials, interactive drawing tools, and professional techniques
             to guide your creative journey.
@@ -85,7 +84,7 @@ export default function LearnLandingPage() {
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
               href="/learn/register"
-              className="inline-flex items-center gap-2 rounded-full bg-[#C8A165] px-8 py-4 text-sm font-semibold text-white shadow-sm transition hover:bg-[#b8914f] hover:shadow-md"
+              className="inline-flex items-center gap-2 rounded-full bg-gold px-8 py-4 text-sm font-semibold text-white shadow-sm transition hover:bg-gold-hover hover:shadow-md"
             >
               <GraduationCap className="h-5 w-5" />
               Start Learning — Free
@@ -93,7 +92,7 @@ export default function LearnLandingPage() {
 
             <Link
               href="/learn/login"
-              className="inline-flex items-center gap-2 rounded-full border border-[#C8A165] px-8 py-4 text-sm font-semibold text-[#98713d] transition hover:bg-[#f1e8d9]"
+              className="inline-flex items-center gap-2 rounded-full border border-gold px-8 py-4 text-sm font-semibold text-gold-text transition hover:bg-gold-light"
             >
               Sign in to continue
               <ArrowRight className="h-4 w-4" />
@@ -106,12 +105,11 @@ export default function LearnLandingPage() {
       <section className="bg-white/60 px-4 py-16 sm:py-24">
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b18a52]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-muted">
               Everything you need
             </p>
             <h2
-              className="mt-3 text-3xl font-semibold text-[#222] sm:text-4xl"
-              style={{ fontFamily: "var(--font-playfair)" }}
+              className="font-display mt-3 text-3xl font-semibold text-charcoal sm:text-4xl"
             >
               Your Complete Learning Toolkit
             </h2>
@@ -121,13 +119,13 @@ export default function LearnLandingPage() {
             {features.map((feature) => (
               <article
                 key={feature.title}
-                className="rounded-2xl border border-[#e9e1d6] bg-white p-6 transition hover:shadow-md"
+                className="rounded-2xl border border-border bg-white p-6 transition hover:shadow-md"
               >
-                <feature.icon className="h-6 w-6 text-[#b18a52]" />
-                <h3 className="mt-4 text-base font-semibold text-[#292622]">
+                <feature.icon className="h-6 w-6 text-gold-muted" />
+                <h3 className="mt-4 text-base font-semibold text-charcoal-soft">
                   {feature.title}
                 </h3>
-                <p className="mt-2 text-sm leading-6 text-[#77716a]">
+                <p className="mt-2 text-sm leading-6 text-muted">
                   {feature.description}
                 </p>
               </article>
@@ -140,16 +138,15 @@ export default function LearnLandingPage() {
       <section className="px-4 py-16 sm:py-24">
         <div className="mx-auto max-w-3xl">
           <div className="text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b18a52]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-muted">
               Structured progression
             </p>
             <h2
-              className="mt-3 text-3xl font-semibold text-[#222] sm:text-4xl"
-              style={{ fontFamily: "var(--font-playfair)" }}
+              className="font-display mt-3 text-3xl font-semibold text-charcoal sm:text-4xl"
             >
               Your Learning Path
             </h2>
-            <p className="mt-4 text-sm leading-6 text-[#77716a]">
+            <p className="mt-4 text-sm leading-6 text-muted">
               Follow a structured path from fundamentals to finished portraits.
               Each stage builds on the last.
             </p>
@@ -159,12 +156,12 @@ export default function LearnLandingPage() {
             {learningPath.map((step, index) => (
               <li
                 key={index}
-                className="flex items-start gap-4 rounded-xl border border-[#e9e1d6] bg-white p-5"
+                className="flex items-start gap-4 rounded-xl border border-border bg-white p-5"
               >
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#f1e8d9] text-sm font-semibold text-[#98713d]">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gold-light text-sm font-semibold text-gold-text">
                   {index + 1}
                 </span>
-                <span className="pt-1 text-sm leading-6 text-[#444]">
+                <span className="pt-1 text-sm leading-6 text-body">
                   {step}
                 </span>
               </li>
@@ -176,14 +173,13 @@ export default function LearnLandingPage() {
       {/* What You'll Achieve */}
       <section className="bg-white/60 px-4 py-16 sm:py-24">
         <div className="mx-auto max-w-4xl">
-          <div className="rounded-2xl border border-[#e9d9bd] bg-[#fbf6ed] p-8 sm:p-12">
+          <div className="rounded-2xl border border-border-dark bg-gold-bg p-8 sm:p-12">
             <div className="text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b18a52]">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-muted">
                 What you will learn
               </p>
               <h2
-                className="mt-3 text-2xl font-semibold text-[#332c23] sm:text-3xl"
-                style={{ fontFamily: "var(--font-playfair)" }}
+                className="font-display mt-3 text-2xl font-semibold text-charcoal-soft sm:text-3xl"
               >
                 Skills You&apos;ll Build
               </h2>
@@ -202,9 +198,9 @@ export default function LearnLandingPage() {
               ].map((skill) => (
                 <div
                   key={skill}
-                  className="flex items-start gap-2.5 text-sm text-[#444]"
+                  className="flex items-start gap-2.5 text-sm text-body"
                 >
-                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#98713d]" />
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-gold-text" />
                   <span>{skill}</span>
                 </div>
               ))}
@@ -213,7 +209,7 @@ export default function LearnLandingPage() {
             <div className="mt-10 text-center">
               <Link
                 href="/learn/register"
-                className="inline-flex items-center gap-2 rounded-full bg-[#292622] px-8 py-4 text-sm font-semibold text-white shadow-sm transition hover:bg-[#443a30]"
+                className="inline-flex items-center gap-2 rounded-full bg-charcoal-soft px-8 py-4 text-sm font-semibold text-white shadow-sm transition hover:bg-charcoal-hover"
               >
                 <GraduationCap className="h-5 w-5" />
                 Start Your Journey
@@ -229,7 +225,7 @@ export default function LearnLandingPage() {
         <div className="mx-auto max-w-4xl text-center">
           <Link
             href="/"
-            className="text-sm text-[#928a80] transition hover:text-[#a17b45]"
+            className="text-sm text-subtle transition hover:text-gold-text"
           >
             &larr; Back to PREM&apos;S Pencil Sketches
           </Link>

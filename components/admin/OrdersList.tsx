@@ -86,20 +86,20 @@ export default function OrdersList() {
         <div className="relative flex-1">
           <Search
             size={18}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#999187]"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-subtle"
           />
           <input
             value={search}
             onChange={(event) => setSearch(event.target.value)}
             placeholder="Search customer, phone, artwork or order ID..."
-            className="w-full rounded-xl border border-[#e8dfd3] bg-white py-3 pl-10 pr-4 text-sm outline-none focus:border-[#b18a52]"
+            className="w-full rounded-xl border border-border-dark bg-white py-3 pl-10 pr-4 text-sm outline-none focus:border-gold-muted"
           />
         </div>
 
         <select
           value={filter}
           onChange={(event) => setFilter(event.target.value)}
-          className="rounded-xl border border-[#e8dfd3] bg-white px-4 py-3 text-sm"
+          className="rounded-xl border border-border-dark bg-white px-4 py-3 text-sm"
         >
           <option value="all">All orders</option>
           <option value="active">Active</option>
@@ -111,7 +111,7 @@ export default function OrdersList() {
         <button
           onClick={loadOrders}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#e8dfd3] bg-white px-4 py-3 text-sm"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-border-dark bg-white px-4 py-3 text-sm"
         >
           <RefreshCw size={16} />
           Refresh
@@ -125,14 +125,14 @@ export default function OrdersList() {
       )}
 
       {loading ? (
-        <div className="rounded-2xl border border-[#e8dfd3] bg-white p-12 text-center text-sm text-[#77716a]">
+        <div className="rounded-2xl border border-border-dark bg-white p-12 text-center text-sm text-muted">
           <Loader2 className="mx-auto mb-3 animate-spin" size={24} />
           Loading orders...
         </div>
       ) : filteredOrders.length === 0 ? (
-        <div className="rounded-2xl border border-[#e8dfd3] bg-white p-12 text-center">
-          <p className="font-semibold text-[#403a33]">No orders found</p>
-          <p className="mt-2 text-sm text-[#77716a]">
+        <div className="rounded-2xl border border-border-dark bg-white p-12 text-center">
+          <p className="font-semibold text-charcoal-soft">No orders found</p>
+          <p className="mt-2 text-sm text-muted">
             Try changing your search or filter.
           </p>
         </div>
@@ -142,54 +142,54 @@ export default function OrdersList() {
             <Link
               key={order._id}
               href={`/admin/orders/${order._id}`}
-              className="block rounded-2xl border border-[#e8dfd3] bg-white p-5 transition hover:border-[#b18a52] hover:shadow-sm sm:p-6"
+              className="block rounded-2xl border border-border-dark bg-white p-5 transition hover:border-gold-muted hover:shadow-sm sm:p-6"
             >
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
-                  <span className="rounded-full bg-[#f3eee6] px-3 py-1 text-xs font-semibold capitalize text-[#80613a]">
+                  <span className="rounded-full bg-cream-dark px-3 py-1 text-xs font-semibold capitalize text-gold-text">
                     {order.orderStatus || "active"}
                   </span>
-                  <h2 className="mt-3 text-lg font-semibold text-[#292622]">
+                  <h2 className="mt-3 text-lg font-semibold text-charcoal-soft">
                     {order.customer?.name || "Unnamed customer"}
                   </h2>
-                  <p className="mt-1 text-sm text-[#77716a]">
+                  <p className="mt-1 text-sm text-muted">
                     {order.customer?.phone || "No phone number"}
                   </p>
                 </div>
 
-                <ArrowRight size={20} className="text-[#98713d]" />
+                <ArrowRight size={20} className="text-gold-text" />
               </div>
 
-              <div className="mt-5 grid grid-cols-2 gap-4 border-t border-[#eee8df] pt-5 sm:grid-cols-4">
+              <div className="mt-5 grid grid-cols-2 gap-4 border-t border-border pt-5 sm:grid-cols-4">
                 <div>
-                  <p className="text-xs text-[#999187]">Artwork</p>
-                  <p className="mt-1 text-sm font-medium text-[#403a33]">
+                  <p className="text-xs text-subtle">Artwork</p>
+                  <p className="mt-1 text-sm font-medium text-charcoal-soft">
                     {order.artwork?.type || "—"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#999187]">Size</p>
-                  <p className="mt-1 text-sm font-medium text-[#403a33]">
+                  <p className="text-xs text-subtle">Size</p>
+                  <p className="mt-1 text-sm font-medium text-charcoal-soft">
                     {order.artwork?.size || "—"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#999187]">Total amount</p>
-                  <p className="mt-1 text-sm font-medium text-[#403a33]">
+                  <p className="text-xs text-subtle">Total amount</p>
+                  <p className="mt-1 text-sm font-medium text-charcoal-soft">
                     {money(order.payment?.total)}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-[#999187]">Artwork progress</p>
-                  <p className="mt-1 text-sm font-medium text-[#403a33]">
+                  <p className="text-xs text-subtle">Artwork progress</p>
+                  <p className="mt-1 text-sm font-medium text-charcoal-soft">
                     {order.production?.progressPercent ?? 0}%
                   </p>
                 </div>
               </div>
 
-              <div className="mt-4 h-2 overflow-hidden rounded-full bg-[#eee8df]">
+              <div className="mt-4 h-2 overflow-hidden rounded-full bg-border">
                 <div
-                  className="h-full rounded-full bg-[#b18a52]"
+                  className="h-full rounded-full bg-gold-muted"
                   style={{
                     width: `${Math.min(
                       100,
@@ -204,7 +204,7 @@ export default function OrdersList() {
       )}
 
       {!loading && (
-        <p className="text-xs text-[#999187]">
+        <p className="text-xs text-subtle">
           Showing {filteredOrders.length} of {orders.length} orders.
         </p>
       )}

@@ -19,7 +19,7 @@ const authenticatedLinks = [
   { href: "/learn/dashboard", label: "Dashboard", icon: GraduationCap },
   { href: "/learn/tutorials", label: "Tutorials", icon: BookOpen },
   { href: "/learn/grid-studio", label: "Grid Studio", icon: Grid3X3 },
-  { href: "/learn/grid-calculator", label: "Grid Calculator", icon: Calculator },
+  { href: "/learn/grid-calculator", label: "Calculator", icon: Calculator },
   { href: "/learn/techniques", label: "Techniques", icon: Palette },
   { href: "/learn/progress", label: "Progress", icon: BarChart3 },
 ];
@@ -34,55 +34,50 @@ export default function LearnerNavbar({
   const isAuthenticated = !!learnerName;
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-[#e9e1d6] bg-[#F8F5F0]/95 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-6">
-        <div className="flex items-center gap-4">
-          <Link href="/learn" className="shrink-0">
-            <span
-              className="text-lg font-semibold"
-              style={{ fontFamily: "var(--font-playfair)" }}
-            >
-              Learning Studio
-            </span>
-            <span className="ml-2 text-[10px] tracking-[0.2em] text-[#8b8175]">
-              PREM&apos;S PENCIL SKETCHES
-            </span>
-          </Link>
-        </div>
+    <nav className="sticky top-0 z-50 border-b border-border bg-cream/95 backdrop-blur-sm">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 md:px-6 md:py-4">
+        <Link href="/learn" className="shrink-0">
+          <span className="font-display text-base font-semibold sm:text-lg">
+            Learning Studio
+          </span>
+          <span className="ml-2 hidden text-[10px] tracking-[0.2em] text-subtle sm:inline">
+            PREM&apos;S PENCIL SKETCHES
+          </span>
+        </Link>
 
         {isAuthenticated && (
-          <div className="hidden items-center gap-1 lg:flex">
+          <div className="hidden items-center gap-0.5 md:flex">
             {authenticatedLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm transition ${
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-sm transition lg:px-3 ${
                     isActive
-                      ? "bg-[#f1e8d9] font-medium text-[#98713d]"
-                      : "text-[#625b52] hover:bg-[#f1e8d9]/60 hover:text-[#98713d]"
+                      ? "bg-gold-light font-medium text-gold-text"
+                      : "text-muted hover:bg-gold-light/60 hover:text-gold-text"
                   }`}
                 >
                   <link.icon className="h-4 w-4" />
-                  {link.label}
+                  <span className="hidden lg:inline">{link.label}</span>
                 </Link>
               );
             })}
           </div>
         )}
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           {isAuthenticated ? (
             <>
-              <span className="hidden text-sm text-[#77716a] sm:inline">
+              <span className="hidden text-sm text-muted lg:inline">
                 {learnerName}
               </span>
               <LearnerLogoutButton />
               <button
                 type="button"
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="rounded-lg p-2 text-[#625b52] transition hover:bg-[#f1e8d9] lg:hidden"
+                className="rounded-lg p-2 text-muted transition hover:bg-gold-light md:hidden"
                 aria-label="Toggle navigation"
               >
                 {mobileOpen ? (
@@ -96,13 +91,13 @@ export default function LearnerNavbar({
             <>
               <Link
                 href="/learn/login"
-                className="rounded-full border border-[#C8A165] px-4 py-2 text-sm font-medium text-[#98713d] transition hover:bg-[#f1e8d9]"
+                className="rounded-full border border-gold px-3 py-1.5 text-sm font-medium text-gold-text transition hover:bg-gold-light sm:px-4 sm:py-2"
               >
                 Sign in
               </Link>
               <Link
                 href="/learn/register"
-                className="hidden rounded-full bg-[#C8A165] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#b8914f] sm:inline-flex"
+                className="hidden rounded-full bg-gold px-4 py-2 text-sm font-medium text-white transition hover:bg-gold-hover sm:inline-flex"
               >
                 Get started
               </Link>
@@ -112,7 +107,7 @@ export default function LearnerNavbar({
       </div>
 
       {isAuthenticated && mobileOpen && (
-        <div className="border-t border-[#e9e1d6] bg-[#F8F5F0] px-4 pb-4 pt-2 lg:hidden">
+        <div className="border-t border-border bg-cream px-4 pb-4 pt-2 md:hidden">
           {authenticatedLinks.map((link) => {
             const isActive = pathname === link.href;
             return (
@@ -122,8 +117,8 @@ export default function LearnerNavbar({
                 onClick={() => setMobileOpen(false)}
                 className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm transition ${
                   isActive
-                    ? "bg-[#f1e8d9] font-medium text-[#98713d]"
-                    : "text-[#625b52] hover:bg-[#f1e8d9]/60"
+                    ? "bg-gold-light font-medium text-gold-text"
+                    : "text-muted hover:bg-gold-light/60"
                 }`}
               >
                 <link.icon className="h-4 w-4" />

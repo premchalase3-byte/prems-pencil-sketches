@@ -130,11 +130,11 @@ export default function TrackOrderForm() {
     <div className="space-y-7">
       <form
         onSubmit={handleSubmit}
-        className="rounded-2xl border border-[#e8dfd3] bg-white p-5 shadow-sm sm:p-8"
+        className="rounded-2xl border border-border-dark bg-white p-5 shadow-sm sm:p-8"
       >
         <label
           htmlFor="tracking-code"
-          className="mb-3 block text-sm font-semibold text-[#292622]"
+          className="mb-3 block text-sm font-semibold text-charcoal-soft"
         >
           Enter your tracking code
         </label>
@@ -149,13 +149,13 @@ export default function TrackOrderForm() {
             autoComplete="off"
             spellCheck={false}
             maxLength={50}
-            className="min-w-0 flex-1 rounded-xl border border-[#e5ded4] bg-[#fcfaf7] px-4 py-4 text-sm font-medium tracking-wider text-[#292622] outline-none transition placeholder:text-[#b2aaa0] focus:border-[#b18a52] focus:ring-2 focus:ring-[#b18a52]/15"
+            className="min-w-0 flex-1 rounded-xl border border-border-dark bg-cream px-4 py-4 text-sm font-medium tracking-wider text-charcoal-soft outline-none transition placeholder:text-subtle focus:border-gold-muted focus:ring-2 focus:ring-gold-muted/15"
           />
 
           <button
             type="submit"
             disabled={loading}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#98713d] px-7 py-4 text-sm font-semibold text-white transition hover:bg-[#78572e] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex items-center justify-center gap-2 rounded-xl bg-gold-text px-7 py-4 text-sm font-semibold text-white transition hover:bg-gold-text disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? (
               <>
@@ -171,7 +171,7 @@ export default function TrackOrderForm() {
           </button>
         </div>
 
-        <p className="mt-3 text-xs leading-5 text-[#8b8175]">
+        <p className="mt-3 text-xs leading-5 text-subtle">
           Enter the unique tracking code shared with you through WhatsApp.
         </p>
 
@@ -206,31 +206,30 @@ function OrderDetails({ order }: { order: PublicOrder }) {
 
   return (
     <section className="space-y-6" aria-live="polite">
-      <div className="rounded-2xl border border-[#e8dfd3] bg-white p-5 shadow-sm sm:p-8">
+      <div className="rounded-2xl border border-border-dark bg-white p-5 shadow-sm sm:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b18a52]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-muted">
               Order details
             </p>
 
             <h2
-              className="mt-2 text-2xl font-semibold text-[#292622]"
-              style={{ fontFamily: "var(--font-playfair)" }}
+              className="font-display mt-2 text-2xl font-semibold text-charcoal-soft"
             >
               Hello, {order.customerName}
             </h2>
 
-            <p className="mt-2 text-sm text-[#77716a]">
+            <p className="mt-2 text-sm text-muted">
               Your artwork order is registered successfully.
             </p>
           </div>
 
-          <span className="rounded-full bg-[#f3eee6] px-3 py-2 text-xs font-semibold capitalize text-[#80613a]">
+          <span className="rounded-full bg-cream-dark px-3 py-2 text-xs font-semibold capitalize text-gold-text">
             {order.orderStatus.replaceAll("_", " ")}
           </span>
         </div>
 
-        <div className="mt-7 grid grid-cols-2 gap-4 border-t border-[#eee8df] pt-6 sm:grid-cols-3">
+        <div className="mt-7 grid grid-cols-2 gap-4 border-t border-border pt-6 sm:grid-cols-3">
           <InfoItem label="Artwork" value={order.artworkType} />
           <InfoItem label="Size" value={order.artworkSize} />
           <InfoItem
@@ -251,53 +250,53 @@ function OrderDetails({ order }: { order: PublicOrder }) {
       </div>
 
       {isCancelled || isArchived ? (
-        <div className="rounded-2xl border border-[#e8dfd3] bg-white p-6">
-          <p className="font-semibold text-[#292622]">
+        <div className="rounded-2xl border border-border-dark bg-white p-6">
+          <p className="font-semibold text-charcoal-soft">
             {isCancelled
               ? "This order has been cancelled."
               : "This order is archived."}
           </p>
-          <p className="mt-2 text-sm text-[#77716a]">
+          <p className="mt-2 text-sm text-muted">
             Please contact the studio if you need more information.
           </p>
         </div>
       ) : (
         <>
-          <div className="rounded-2xl border border-[#e8dfd3] bg-white p-5 shadow-sm sm:p-8">
+          <div className="rounded-2xl border border-border-dark bg-white p-5 shadow-sm sm:p-8">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b18a52]">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-muted">
                   Production progress
                 </p>
-                <h3 className="mt-2 text-xl font-semibold text-[#292622]">
+                <h3 className="mt-2 text-xl font-semibold text-charcoal-soft">
                   Your artwork is taking shape
                 </h3>
               </div>
 
-              <span className="text-2xl font-semibold tabular-nums text-[#98713d]">
+              <span className="text-2xl font-semibold tabular-nums text-gold-text">
                 {progress}%
               </span>
             </div>
 
-            <div className="mt-6 h-2.5 overflow-hidden rounded-full bg-[#eee8df]">
+            <div className="mt-6 h-2.5 overflow-hidden rounded-full bg-border">
               <div
-                className="h-full rounded-full bg-[#b18a52] transition-all duration-700"
+                className="h-full rounded-full bg-gold-muted transition-all duration-700"
                 style={{ width: `${progress}%` }}
               />
             </div>
 
-            <p className="mt-3 text-xs text-[#8b8175]">
+            <p className="mt-3 text-xs text-subtle">
               {completedStages} of {order.production.stages.length} production
               stages completed.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-[#e8dfd3] bg-white p-5 shadow-sm sm:p-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#b18a52]">
+          <div className="rounded-2xl border border-border-dark bg-white p-5 shadow-sm sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-gold-muted">
               Artwork journey
             </p>
 
-            <h3 className="mt-2 text-xl font-semibold text-[#292622]">
+            <h3 className="mt-2 text-xl font-semibold text-charcoal-soft">
               Production timeline
             </h3>
 
@@ -318,7 +317,7 @@ function OrderDetails({ order }: { order: PublicOrder }) {
                     {index !== order.production.stages.length - 1 && (
                       <div
                         className={`absolute left-[15px] top-8 h-full w-px ${
-                          isCompleted ? "bg-[#b18a52]" : "bg-[#e8dfd3]"
+                          isCompleted ? "bg-gold-muted" : "bg-border-dark"
                         }`}
                       />
                     )}
@@ -326,10 +325,10 @@ function OrderDetails({ order }: { order: PublicOrder }) {
                     <div
                       className={`relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
                         isCompleted
-                          ? "bg-[#98713d] text-white"
+                          ? "bg-gold-text text-white"
                           : isCurrent
-                            ? "border-2 border-[#b18a52] bg-[#fbf6ee] text-[#98713d]"
-                            : "border border-[#e8dfd3] bg-white text-[#b8afa3]"
+                            ? "border-2 border-gold-muted bg-gold-bg text-gold-text"
+                            : "border border-border-dark bg-white text-subtle"
                       }`}
                     >
                       <Icon size={16} />
@@ -340,35 +339,35 @@ function OrderDetails({ order }: { order: PublicOrder }) {
                         <p
                           className={`text-sm font-semibold ${
                             isCompleted || isCurrent
-                              ? "text-[#292622]"
-                              : "text-[#999187]"
+                              ? "text-charcoal-soft"
+                              : "text-subtle"
                           }`}
                         >
                           {stage.label}
                         </p>
 
                         {isCompleted && (
-                          <span className="flex items-center gap-1 text-[11px] font-medium text-[#8b7048]">
+                          <span className="flex items-center gap-1 text-[11px] font-medium text-gold-text">
                             <Check size={13} />
                             Completed
                           </span>
                         )}
 
                         {isCurrent && (
-                          <span className="rounded-full bg-[#f5eddf] px-2 py-1 text-[10px] font-semibold text-[#98713d]">
+                          <span className="rounded-full bg-cream-dark px-2 py-1 text-[10px] font-semibold text-gold-text">
                             In progress
                           </span>
                         )}
                       </div>
 
                       {isCompleted && stage.completedAt && (
-                        <p className="mt-1 text-xs text-[#999187]">
+                        <p className="mt-1 text-xs text-subtle">
                           Completed on {formatDate(stage.completedAt)}
                         </p>
                       )}
 
                       {!isCompleted && !isCurrent && (
-                        <p className="mt-1 text-xs text-[#aaa196]">
+                        <p className="mt-1 text-xs text-subtle">
                           Waiting to begin
                         </p>
                       )}
@@ -379,10 +378,10 @@ function OrderDetails({ order }: { order: PublicOrder }) {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#e8dfd3] bg-white p-5 shadow-sm sm:p-8">
+          <div className="rounded-2xl border border-border-dark bg-white p-5 shadow-sm sm:p-8">
             <div className="flex items-center gap-3">
-              <Wallet className="text-[#98713d]" size={21} />
-              <h3 className="text-lg font-semibold text-[#292622]">
+              <Wallet className="text-gold-text" size={21} />
+              <h3 className="text-lg font-semibold text-charcoal-soft">
                 Payment summary
               </h3>
             </div>
@@ -396,29 +395,29 @@ function OrderDetails({ order }: { order: PublicOrder }) {
                 label="Advance received"
                 value={order.payment.advancePaid}
               />
-              <div className="border-t border-[#eee8df] pt-4">
+              <div className="border-t border-border pt-4">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="font-semibold text-[#292622]">
+                  <span className="font-semibold text-charcoal-soft">
                     Remaining balance
                   </span>
-                  <span className="text-lg font-semibold text-[#98713d]">
+                  <span className="text-lg font-semibold text-gold-text">
                     {formatCurrency(order.payment.balance)}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="mt-5 rounded-xl bg-[#f8f5f0] p-4 text-sm">
+            <div className="mt-5 rounded-xl bg-cream p-4 text-sm">
               <div className="flex items-center gap-2">
                 <CheckCircle2
                   size={17}
                   className={
                     order.payment.finalPaymentCompleted
                       ? "text-green-700"
-                      : "text-[#98713d]"
+                      : "text-gold-text"
                   }
                 />
-                <span className="font-medium text-[#51483d]">
+                <span className="font-medium text-charcoal-soft">
                   {order.payment.finalPaymentCompleted
                     ? "Final payment completed"
                     : "Final payment pending"}
@@ -427,15 +426,15 @@ function OrderDetails({ order }: { order: PublicOrder }) {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[#e8dfd3] bg-white p-5 shadow-sm sm:p-8">
+          <div className="rounded-2xl border border-border-dark bg-white p-5 shadow-sm sm:p-8">
             <div className="flex items-center gap-3">
               {order.delivery.status === "delivered" ? (
-                <CheckCircle2 className="text-[#98713d]" size={21} />
+                <CheckCircle2 className="text-gold-text" size={21} />
               ) : (
-                <Truck className="text-[#98713d]" size={21} />
+                <Truck className="text-gold-text" size={21} />
               )}
 
-              <h3 className="text-lg font-semibold text-[#292622]">
+              <h3 className="text-lg font-semibold text-charcoal-soft">
                 Delivery information
               </h3>
             </div>
@@ -464,12 +463,12 @@ function OrderDetails({ order }: { order: PublicOrder }) {
         </>
       )}
 
-      <div className="rounded-xl bg-[#f1ebe1] p-5 text-center">
-        <Package className="mx-auto text-[#98713d]" size={22} />
-        <p className="mt-3 text-sm font-semibold text-[#51483d]">
+      <div className="rounded-xl bg-cream-dark p-5 text-center">
+        <Package className="mx-auto text-gold-text" size={22} />
+        <p className="mt-3 text-sm font-semibold text-charcoal-soft">
           Every sketch is made with care.
         </p>
-        <p className="mt-1 text-xs leading-5 text-[#817568]">
+        <p className="mt-1 text-xs leading-5 text-subtle">
           Thank you for choosing PREM&apos;S Pencil Sketches.
         </p>
       </div>
@@ -480,8 +479,8 @@ function OrderDetails({ order }: { order: PublicOrder }) {
 function InfoItem({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <p className="text-xs text-[#999187]">{label}</p>
-      <p className="mt-1 break-words text-sm font-medium text-[#403a33]">
+      <p className="text-xs text-subtle">{label}</p>
+      <p className="mt-1 break-words text-sm font-medium text-charcoal-soft">
         {value}
       </p>
     </div>
@@ -491,8 +490,8 @@ function InfoItem({ label, value }: { label: string; value: string }) {
 function PaymentRow({ label, value }: { label: string; value: number }) {
   return (
     <div className="flex items-center justify-between gap-3">
-      <span className="text-[#77716a]">{label}</span>
-      <span className="font-medium text-[#403a33]">
+      <span className="text-muted">{label}</span>
+      <span className="font-medium text-charcoal-soft">
         {formatCurrency(value)}
       </span>
     </div>

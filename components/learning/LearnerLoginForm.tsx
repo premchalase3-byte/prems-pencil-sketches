@@ -45,7 +45,7 @@ export default function LearnerLoginForm() {
       <div>
         <label
           htmlFor="learner-email"
-          className="mb-2 block text-sm font-medium text-[#444]"
+          className="mb-2 block text-sm font-medium text-body"
         >
           Email address
         </label>
@@ -58,7 +58,7 @@ export default function LearnerLoginForm() {
           onChange={(e) => setEmail(e.target.value)}
           required
           maxLength={254}
-          className="w-full rounded-xl border border-[#e5ded3] bg-white px-4 py-3 text-sm outline-none transition focus:border-[#C8A165] focus:ring-2 focus:ring-[#C8A165]/15"
+          className="w-full rounded-xl border border-border-dark bg-white px-4 py-3 text-sm outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15"
           placeholder="you@example.com"
         />
       </div>
@@ -66,7 +66,7 @@ export default function LearnerLoginForm() {
       <div>
         <label
           htmlFor="learner-password"
-          className="mb-2 block text-sm font-medium text-[#444]"
+          className="mb-2 block text-sm font-medium text-body"
         >
           Password
         </label>
@@ -79,7 +79,7 @@ export default function LearnerLoginForm() {
           onChange={(e) => setPassword(e.target.value)}
           required
           maxLength={72}
-          className="w-full rounded-xl border border-[#e5ded3] bg-white px-4 py-3 text-sm outline-none transition focus:border-[#C8A165] focus:ring-2 focus:ring-[#C8A165]/15"
+          className="w-full rounded-xl border border-border-dark bg-white px-4 py-3 text-sm outline-none transition focus:border-gold focus:ring-2 focus:ring-gold/15"
           placeholder="Enter your password"
         />
       </div>
@@ -96,7 +96,7 @@ export default function LearnerLoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="flex w-full items-center justify-center gap-2 rounded-full bg-[#222222] px-5 py-3.5 text-sm font-medium text-white transition hover:bg-[#3a332b] disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-charcoal px-5 py-3.5 text-sm font-medium text-white transition hover:bg-charcoal-soft disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? (
           <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -107,11 +107,11 @@ export default function LearnerLoginForm() {
         {!loading && <ArrowRight className="h-4 w-4" />}
       </button>
 
-      <p className="text-center text-sm text-[#77716a]">
+      <p className="text-center text-sm text-muted">
         Don&apos;t have an account?{" "}
         <Link
           href="/learn/register"
-          className="font-medium text-[#98713d] transition hover:underline"
+          className="font-medium text-gold-text transition hover:underline"
         >
           Create one
         </Link>

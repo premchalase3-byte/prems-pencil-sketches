@@ -49,13 +49,13 @@ export default function StepCompleteButton({
       type="button"
       onClick={toggleStep}
       disabled={loading}
-      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#f1e8d9] transition hover:bg-[#e8dbc5] disabled:opacity-60"
+      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold-light transition hover:bg-border-dark disabled:opacity-60"
       title="Mark step as complete"
     >
       {loading ? (
-        <LoaderCircle className="h-5 w-5 animate-spin text-[#98713d]" />
+        <LoaderCircle className="h-5 w-5 animate-spin text-gold-text" />
       ) : (
-        <Circle className="h-5 w-5 text-[#98713d]" />
+        <Circle className="h-5 w-5 text-gold-text" />
       )}
     </button>
   );

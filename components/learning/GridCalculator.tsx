@@ -80,19 +80,19 @@ export default function GridCalculatorTool() {
     <div className="grid gap-6 lg:grid-cols-2">
       {/* Inputs */}
       <div className="space-y-6">
-        <fieldset className="rounded-2xl border border-[#e9e1d6] bg-white p-6">
-          <legend className="px-2 text-sm font-semibold text-[#332c23]">
+        <fieldset className="rounded-2xl border border-border bg-white p-6">
+          <legend className="px-2 text-sm font-semibold text-charcoal-soft">
             Paper Size
           </legend>
           <div className="space-y-4">
             <div>
-              <label className="mb-1 block text-sm text-[#625b52]">
+              <label className="mb-1 block text-sm text-muted">
                 Preset
               </label>
               <select
                 value={selectedPreset}
                 onChange={(e) => handlePresetChange(e.target.value)}
-                className="w-full rounded-xl border border-[#e5ded3] bg-white px-4 py-2.5 text-sm outline-none transition focus:border-[#C8A165]"
+                className="w-full rounded-xl border border-border-dark bg-white px-4 py-2.5 text-sm outline-none transition focus:border-gold"
               >
                 {paperPresets.map((p) => (
                   <option key={p.label} value={p.label}>
@@ -103,7 +103,7 @@ export default function GridCalculatorTool() {
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="mb-1 block text-sm text-[#625b52]">
+                <label className="mb-1 block text-sm text-muted">
                   Width (mm)
                 </label>
                 <input
@@ -112,11 +112,11 @@ export default function GridCalculatorTool() {
                   max={1000}
                   value={paperWidth}
                   onChange={(e) => setPaperWidth(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#e5ded3] bg-white px-4 py-2.5 text-sm outline-none transition focus:border-[#C8A165]"
+                  className="w-full rounded-xl border border-border-dark bg-white px-4 py-2.5 text-sm outline-none transition focus:border-gold"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-sm text-[#625b52]">
+                <label className="mb-1 block text-sm text-muted">
                   Height (mm)
                 </label>
                 <input
@@ -125,12 +125,12 @@ export default function GridCalculatorTool() {
                   max={1000}
                   value={paperHeight}
                   onChange={(e) => setPaperHeight(Number(e.target.value))}
-                  className="w-full rounded-xl border border-[#e5ded3] bg-white px-4 py-2.5 text-sm outline-none transition focus:border-[#C8A165]"
+                  className="w-full rounded-xl border border-border-dark bg-white px-4 py-2.5 text-sm outline-none transition focus:border-gold"
                 />
               </div>
             </div>
             <div>
-              <label className="mb-1 block text-sm text-[#625b52]">
+              <label className="mb-1 block text-sm text-muted">
                 Margin (mm)
               </label>
               <input
@@ -139,19 +139,19 @@ export default function GridCalculatorTool() {
                 max={50}
                 value={margin}
                 onChange={(e) => setMargin(Number(e.target.value))}
-                className="w-full rounded-xl border border-[#e5ded3] bg-white px-4 py-2.5 text-sm outline-none transition focus:border-[#C8A165]"
+                className="w-full rounded-xl border border-border-dark bg-white px-4 py-2.5 text-sm outline-none transition focus:border-gold"
               />
             </div>
           </div>
         </fieldset>
 
-        <fieldset className="rounded-2xl border border-[#e9e1d6] bg-white p-6">
-          <legend className="px-2 text-sm font-semibold text-[#332c23]">
+        <fieldset className="rounded-2xl border border-border bg-white p-6">
+          <legend className="px-2 text-sm font-semibold text-charcoal-soft">
             Reference Image Size
           </legend>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-sm text-[#625b52]">
+              <label className="mb-1 block text-sm text-muted">
                 Width (cm)
               </label>
               <input
@@ -161,11 +161,11 @@ export default function GridCalculatorTool() {
                 step={0.5}
                 value={refWidth}
                 onChange={(e) => setRefWidth(Number(e.target.value))}
-                className="w-full rounded-xl border border-[#e5ded3] bg-white px-4 py-2.5 text-sm outline-none transition focus:border-[#C8A165]"
+                className="w-full rounded-xl border border-border-dark bg-white px-4 py-2.5 text-sm outline-none transition focus:border-gold"
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm text-[#625b52]">
+              <label className="mb-1 block text-sm text-muted">
                 Height (cm)
               </label>
               <input
@@ -175,19 +175,19 @@ export default function GridCalculatorTool() {
                 step={0.5}
                 value={refHeight}
                 onChange={(e) => setRefHeight(Number(e.target.value))}
-                className="w-full rounded-xl border border-[#e5ded3] bg-white px-4 py-2.5 text-sm outline-none transition focus:border-[#C8A165]"
+                className="w-full rounded-xl border border-border-dark bg-white px-4 py-2.5 text-sm outline-none transition focus:border-gold"
               />
             </div>
           </div>
         </fieldset>
 
-        <fieldset className="rounded-2xl border border-[#e9e1d6] bg-white p-6">
-          <legend className="px-2 text-sm font-semibold text-[#332c23]">
+        <fieldset className="rounded-2xl border border-border bg-white p-6">
+          <legend className="px-2 text-sm font-semibold text-charcoal-soft">
             Grid Divisions
           </legend>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="mb-1 block text-sm text-[#625b52]">
+              <label className="mb-1 block text-sm text-muted">
                 Columns
               </label>
               <input
@@ -196,11 +196,11 @@ export default function GridCalculatorTool() {
                 max={30}
                 value={gridCols}
                 onChange={(e) => setGridCols(Number(e.target.value))}
-                className="w-full rounded-xl border border-[#e5ded3] bg-white px-4 py-2.5 text-sm outline-none transition focus:border-[#C8A165]"
+                className="w-full rounded-xl border border-border-dark bg-white px-4 py-2.5 text-sm outline-none transition focus:border-gold"
               />
             </div>
             <div>
-              <label className="mb-1 block text-sm text-[#625b52]">
+              <label className="mb-1 block text-sm text-muted">
                 Rows
               </label>
               <input
@@ -209,14 +209,14 @@ export default function GridCalculatorTool() {
                 max={30}
                 value={gridRows}
                 onChange={(e) => setGridRows(Number(e.target.value))}
-                className="w-full rounded-xl border border-[#e5ded3] bg-white px-4 py-2.5 text-sm outline-none transition focus:border-[#C8A165]"
+                className="w-full rounded-xl border border-border-dark bg-white px-4 py-2.5 text-sm outline-none transition focus:border-gold"
               />
             </div>
           </div>
           <button
             type="button"
             onClick={autoCalculateGrid}
-            className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-[#98713d] transition hover:underline"
+            className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-gold-text transition hover:underline"
           >
             <Calculator className="h-4 w-4" />
             Auto-calculate from ratio
@@ -226,40 +226,40 @@ export default function GridCalculatorTool() {
 
       {/* Results */}
       <div className="space-y-6">
-        <div className="rounded-2xl border border-[#e9d9bd] bg-[#fbf6ed] p-6">
-          <h3 className="flex items-center gap-2 text-sm font-semibold text-[#332c23]">
-            <ArrowRight className="h-4 w-4 text-[#b18a52]" />
+        <div className="rounded-2xl border border-border-dark bg-gold-bg p-6">
+          <h3 className="flex items-center gap-2 text-sm font-semibold text-charcoal-soft">
+            <ArrowRight className="h-4 w-4 text-gold-muted" />
             Your Grid Measurements
           </h3>
 
           <dl className="mt-4 space-y-3">
             <div className="flex justify-between text-sm">
-              <dt className="text-[#746858]">Drawing area</dt>
-              <dd className="font-medium text-[#332c23]">
+              <dt className="text-body">Drawing area</dt>
+              <dd className="font-medium text-charcoal-soft">
                 {drawingWidth.toFixed(1)} × {drawingHeight.toFixed(1)} mm
               </dd>
             </div>
             <div className="flex justify-between text-sm">
-              <dt className="text-[#746858]">Grid</dt>
-              <dd className="font-medium text-[#332c23]">
+              <dt className="text-body">Grid</dt>
+              <dd className="font-medium text-charcoal-soft">
                 {gridCols} columns × {gridRows} rows
               </dd>
             </div>
             <div className="flex justify-between text-sm">
-              <dt className="text-[#746858]">Each cell</dt>
-              <dd className="font-medium text-[#332c23]">
+              <dt className="text-body">Each cell</dt>
+              <dd className="font-medium text-charcoal-soft">
                 {cellWidth.toFixed(1)} × {cellHeight.toFixed(1)} mm
               </dd>
             </div>
             <div className="flex justify-between text-sm">
-              <dt className="text-[#746858]">Scale factor</dt>
-              <dd className="font-medium text-[#332c23]">
+              <dt className="text-body">Scale factor</dt>
+              <dd className="font-medium text-charcoal-soft">
                 {(drawingWidth / (refWidth * 10)).toFixed(2)}×
               </dd>
             </div>
             <div className="flex justify-between text-sm">
-              <dt className="text-[#746858]">Total cells</dt>
-              <dd className="font-medium text-[#332c23]">
+              <dt className="text-body">Total cells</dt>
+              <dd className="font-medium text-charcoal-soft">
                 {gridCols * gridRows}
               </dd>
             </div>
@@ -267,13 +267,13 @@ export default function GridCalculatorTool() {
         </div>
 
         {/* Visual preview */}
-        <div className="rounded-2xl border border-[#e9e1d6] bg-white p-6">
-          <h3 className="mb-4 text-sm font-semibold text-[#332c23]">
+        <div className="rounded-2xl border border-border bg-white p-6">
+          <h3 className="mb-4 text-sm font-semibold text-charcoal-soft">
             Preview
           </h3>
           <div className="flex items-center justify-center">
             <div
-              className="relative border border-[#ccc]"
+              className="relative border border-border-dark"
               style={{
                 width: `${Math.min(280, paperWidth * 0.8)}px`,
                 height: `${Math.min(380, paperHeight * 0.8)}px`,
@@ -281,7 +281,7 @@ export default function GridCalculatorTool() {
               }}
             >
               <div
-                className="absolute border border-[#C8A165]"
+                className="absolute border border-gold"
                 style={{
                   left: `${(margin / paperWidth) * 100}%`,
                   top: `${(margin / paperHeight) * 100}%`,
@@ -307,13 +307,13 @@ export default function GridCalculatorTool() {
               />
             </div>
           </div>
-          <p className="mt-3 text-center text-xs text-[#8b8175]">
+          <p className="mt-3 text-center text-xs text-subtle">
             Paper outline with drawing area and grid overlay
           </p>
         </div>
 
-        <div className="rounded-xl bg-[#f1e8d9] p-4 text-sm leading-6 text-[#746858]">
-          <strong className="text-[#332c23]">How to use:</strong> Measure
+        <div className="rounded-xl bg-gold-light p-4 text-sm leading-6 text-body">
+          <strong className="text-charcoal-soft">How to use:</strong> Measure
           and mark the grid lines on your physical paper using a ruler and
           light pencil. Start {margin} mm from each edge. Each column is{" "}
           {cellWidth.toFixed(1)} mm wide and each row is{" "}
