@@ -34,6 +34,13 @@ export default function Navbar() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <Link
+            href="/learn"
+            className="hidden rounded-full border border-[#C8A165] px-3 py-2.5 text-xs font-medium text-[#98713d] transition hover:bg-[#f1e8d9] sm:inline-flex sm:px-4 sm:text-sm"
+          >
+            Learning Studio
+          </Link>
+
+          <Link
             href="/track"
             className="rounded-full border border-[#C8A165] px-3 py-2.5 text-xs font-medium text-[#98713d] transition hover:bg-[#f1e8d9] sm:px-4 sm:text-sm"
           >
