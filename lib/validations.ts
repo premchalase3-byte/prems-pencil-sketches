@@ -41,3 +41,20 @@ export const updateOrderStagesSchema = z.object({
     })
   ).length(13),
 });
+
+export const learnerRegisterSchema = z
+  .object({
+    fullName: z.string().trim().min(2).max(100),
+    email: z.string().trim().email().max(254),
+    password: z.string().min(8).max(72),
+    confirmPassword: z.string().min(8).max(72),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: "Passwords do not match.",
+    path: ["confirmPassword"],
+  });
+
+export const learnerLoginSchema = z.object({
+  email: z.string().trim().email().max(254),
+  password: z.string().min(1).max(72),
+});

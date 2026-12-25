@@ -1,4 +1,5 @@
 
+import bcrypt from "bcryptjs";
 import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
@@ -22,15 +23,34 @@ export async function verifyAdminCredentials(
   password: string
 ): Promise<boolean> {
   const expectedUsername = process.env.ADMIN_USERNAME;
-  const expectedPassword = process.env.ADMIN_PASSWORD;
 
-  if (!expectedUsername || !expectedPassword) {
-    throw new Error("Admin credentials are not configured.");
+  if (!expectedUsername) {
+    throw new Error(
+      "Admin credentials are not configured. Set ADMIN_USERNAME."
+    );
   }
 
-  return (
-    username === expectedUsername &&
-    password === expectedPassword
+  // Preferred: bcrypt hash verification.
+  const passwordHash = process.env.ADMIN_PASSWORD_HASH;
+
+  if (passwordHash) {
+    // Always run bcrypt to prevent timing-based username enumeration.
+    const passwordValid = await bcrypt.compare(password, passwordHash);
+    return username === expectedUsername && passwordValid;
+  }
+
+  // Deprecated fallback: plaintext comparison during migration.
+  const expectedPassword = process.env.ADMIN_PASSWORD;
+
+  if (expectedPassword) {
+    console.warn(
+      "[SECURITY] ADMIN_PASSWORD is deprecated. Set ADMIN_PASSWORD_HASH with a bcrypt hash."
+    );
+    return username === expectedUsername && password === expectedPassword;
+  }
+
+  throw new Error(
+    "Admin credentials are not configured. Set ADMIN_PASSWORD_HASH."
   );
 }
 
